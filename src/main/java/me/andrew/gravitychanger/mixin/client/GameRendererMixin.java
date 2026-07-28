@@ -1,11 +1,13 @@
 package me.andrew.gravitychanger.mixin.client;
 
 import me.andrew.gravitychanger.accessor.EntityAccessor;
+import me.andrew.gravitychanger.client.CameraAnimationManager;
 import me.andrew.gravitychanger.util.RotationUtil;
 import net.minecraft.client.render.Camera;
 import net.minecraft.client.render.GameRenderer;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.util.math.Direction;
+import net.minecraft.util.math.Quaternion;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -28,8 +30,10 @@ public abstract class GameRendererMixin {
     )
     private void inject_renderWorld(float tickDelta, long limitTime, MatrixStack matrix, CallbackInfo ci) {
         Direction gravityDirection = ((EntityAccessor) this.camera.getFocusedEntity()).gravitychanger$getAppliedGravityDirection();
-        if(gravityDirection == Direction.DOWN) return;
+        if (gravityDirection == Direction.DOWN && !CameraAnimationManager.isAnimating()) return;
 
-        matrix.multiply(RotationUtil.getWorldRotationQuaternion(gravityDirection));
+        Quaternion animQuaternion = CameraAnimationManager.getCurrentQuaternion(tickDelta);
+        matrix.multiply(animQuaternion);
     }
 }
+

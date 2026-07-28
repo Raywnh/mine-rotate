@@ -5,10 +5,6 @@
 
   "name": "GravityChanger",
   "description": "Lets you change player gravity when block is placed",
-  "contact": {
-    "issues": "https://github.com/Gaider10/GravityChanger/issues",
-    "sources": "https://github.com/Gaider10/GravityChanger"
-  },
   "authors": [
     "penzen",
     "Gaider10"

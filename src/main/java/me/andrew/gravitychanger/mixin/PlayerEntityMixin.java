@@ -85,6 +85,10 @@ public abstract class PlayerEntityMixin extends LivingEntity implements EntityAc
                 this.setYaw(newViewAngles.x);
                 this.setPitch(newViewAngles.y);
             }
+
+            if (this.world.isClient()) {
+                me.andrew.gravitychanger.client.CameraAnimationManager.onGravityChanged(prevGravityDirection, gravityDirection);
+            }
         }
     }
 
