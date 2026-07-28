@@ -1,38 +1,42 @@
 {
-	"schemaVersion": 1,
-	"id": "minerotate",
-	"version": "1.0.0",
-	"name": "minerotate",
-	"description": "Everytime a block is placed, the world rotates",
-	"authors": [
-		"penzen"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
-	},
-	"license": "CC0-1.0",
-	"icon": "assets/template-mod/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"com.example.TemplateMod"
-		],
-		"client": [
-			"com.example.client.TemplateModClient"
-		]
-	},
-	"mixins": [
-		"template-mod.mixins.json",
-		{
-			"config": "template-mod.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.19.3",
-		"minecraft": "~1.21.1",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "gravitychanger",
+  "version": "1.0.0",
+
+  "name": "GravityChanger",
+  "description": "Lets you change player gravity when block is placed",
+  "contact": {
+    "issues": "https://github.com/Gaider10/GravityChanger/issues",
+    "sources": "https://github.com/Gaider10/GravityChanger"
+  },
+  "authors": [
+    "penzen",
+    "Gaider10"
+  ],
+  "license": "MIT",
+  "icon": "assets/gravitychanger/icon.png",
+  
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "me.andrew.gravitychanger.GravityChangerMod"
+    ],
+    "client": [
+      "me.andrew.gravitychanger.ClientInit"
+    ],
+    "modmenu": [
+      "me.andrew.gravitychanger.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "gravitychanger.mixins.json"
+  ],
+
+  "depends": {
+    "fabricloader": ">=0.11.3",
+    "fabric": "*",
+    "minecraft": "1.18.x",
+    "java": ">=17",
+    "cloth-config2": "*"
+  }
 }
